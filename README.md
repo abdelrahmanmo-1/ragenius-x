@@ -3,7 +3,7 @@
 A retrieval-augmented generation system that checks its own answers against the retrieved text, plus an honest benchmark of how much each extra layer of complexity actually buys.
 
 **Author:** Abdelrahman Mohamed Elsayed
-**Try the verifier in your browser:** https://abdelrahmanmo-1.github.io/ragenius-x/
+**Try the verifier in your browser:** [https://abdelrahmanmo-1.github.io/ragenius-x/](https://abdelrahmanmo-1.github.io/ragenius-x/)
 
 ![Held-out results](assets/results.png)
 
