@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAGenius X: Evidence X-ray</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141033;--card:#1f1a4a;--ink:#f1efff;--mut:#aca6d8;--line:#3b3480;--act:#ffd84d;--ok:#3ee6a8;--no:#ff6b81;--un:#ffb13d}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.7 Manrope,system-ui,sans-serif;background:radial-gradient(60rem 40rem at 10% -10%,#3a2a9a,transparent),radial-gradient(50rem 40rem at 100% 0,#0f5c72,transparent),var(--bg)}
+main{max-width:68rem;margin:auto;padding:2.5rem 1rem}
+h1{font:700 clamp(2.2rem,6vw,4.2rem)/1.08 Fraunces,Georgia,serif;margin:0 0 .6rem;max-width:16ch}
+p{color:var(--mut);max-width:60ch}
+button{font:700 1rem Manrope,system-ui,sans-serif;cursor:pointer;border-radius:2rem;border:1px solid var(--line);background:none;color:var(--ink);padding:.5rem 1.1rem;transition:transform .2s,border-color .2s}
+button:hover{transform:translateY(-2px);border-color:var(--act)}button:focus-visible,textarea:focus-visible{outline:2px solid var(--act)}
+#go{background:var(--act);color:#201800;border:0;padding:.85rem 2rem;font-size:1.1rem;box-shadow:0 0 2rem #ffd84d55}
+button:disabled{opacity:.55;cursor:wait}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1.2rem;margin:1rem 0}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1rem;resize:vertical}
+label{font-weight:700;display:block;margin-bottom:.4rem}
+#bar{height:4px;border-radius:4px;background:var(--line);margin:1rem 0;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--act);transition:width .4s}
+#stage{position:relative;display:none;grid-template-columns:1fr 1fr;gap:5rem;margin-top:1.5rem}
+#doc{background:var(--card);border-radius:1rem;padding:1.4rem;position:relative;overflow:hidden;align-self:start}
+#doc span{border-radius:4px;transition:background .5s,color .5s}
+#doc.scan::after{content:"";position:absolute;left:0;right:0;height:4rem;background:linear-gradient(transparent,#ffd84d44,var(--act));animation:scan 1.5s linear infinite}
+@keyframes scan{from{top:-4rem}to{top:100%}}
+.c{--k:var(--un);background:var(--card);border-left:6px solid var(--k);border-radius:.8rem;padding:.9rem 1.1rem;margin-bottom:1rem;cursor:pointer;animation:in .6s both}
+.c b{color:var(--k);display:inline-block;animation:stamp .5s .25s both}.SUPPORTED{--k:var(--ok)}.CONTRADICTED{--k:var(--no)}
+.c:hover,.c:focus-visible{box-shadow:0 0 1.5rem -.3rem var(--k)}
+@keyframes in{from{opacity:0;transform:translateX(2rem)}}@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-8deg)}}
+#doc span.hit{background:var(--k);color:#10102a}
+#wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#wire path{fill:none;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .9s forwards;filter:drop-shadow(0 0 6px currentColor);stroke:currentColor}
+@keyframes draw{to{stroke-dashoffset:0}}
+#sum{font:700 1.6rem Fraunces,Georgia,serif}
+@media(max-width:46rem){#stage{grid-template-columns:1fr;gap:1.2rem}#wire{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html{background:var(--bg)}body{background:radial-gradient(60rem 40rem at 10% -10%,#3a2a9acc,transparent),radial-gradient(50rem 40rem at 100% 0,#0f5c72cc,transparent)}
+h1{background:linear-gradient(100deg,#fff 30%,var(--act),#3ee6a8,#fff 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 8s linear infinite}
+@keyframes sheen{to{background-position:-250% 0}}
+textarea,#doc,.c{backdrop-filter:blur(10px);background-image:radial-gradient(18rem circle at var(--mx,-30rem) var(--my,-30rem),#ffffff14,transparent)}
+#go{position:relative;animation:pulse 2.4s infinite}@keyframes pulse{50%{box-shadow:0 0 3.5rem #ffd84daa}}
+#ring{display:none;width:11rem;height:11rem;margin:2rem auto .5rem;border-radius:50%;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);filter:drop-shadow(0 0 1.5rem #3ee6a866)}
+#ring span{display:grid;place-items:center;width:8.8rem;height:8.8rem;border-radius:50%;background:var(--bg);font:700 2.4rem Fraunces,Georgia,serif}
+#sum{text-align:center}
+</style></head><body><main>
+<h1>Does the source really say that?</h1>
+<p>Paste a source and an AI answer. A model running in your browser checks every sentence and draws a line to its evidence. Your text never leaves your device. The first run downloads a few hundred MB.</p>
+<div><button data-x="0">Rainforest</button> <button data-x="1">Space mission</button> <button data-x="2">عربي</button></div>
+<div class="grid"><div><label for="s">Source</label><textarea id="s" rows="6" dir="auto"></textarea></div><div><label for="a">AI answer</label><textarea id="a" rows="6" dir="auto"></textarea></div></div>
+<button id="go">X-ray the answer</button>
+<div id="bar"><i></i></div><div id="msg" role="status"></div>
+<div id="stage"><div id="doc" dir="auto"></div><div id="out"></div><svg id="wire"></svg></div>
+<div id="sum"></div>
+<p><small>A light demo of the verification step only, with a closely related NLI model. It can be wrong, and the benchmark numbers in the README do not describe this page. Click a verdict to see its line again.</small></p>
+</main>
+<script type="module">
+import {AutoTokenizer,AutoModelForSequenceClassification} from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1";
+const ID="Xenova/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",$=i=>document.getElementById(i);
+const EX=[["The Amazon rainforest covers much of the Amazon basin of South America. About 60% of the rainforest is in Brazil, followed by Peru with 13% and Colombia with 10%.","About 60% of the rainforest is in Brazil. Most of the rainforest is in Colombia. The rainforest receives over 5,000 mm of rain every year."],
+["Apollo 11 launched on July 16, 1969. Neil Armstrong and Buzz Aldrin landed on the Moon on July 20. Michael Collins stayed in lunar orbit.","Armstrong and Aldrin landed on the Moon. Michael Collins also walked on the Moon. The mission cost 25 billion dollars."],
+["يقع نهر النيل في أفريقيا ويصب في البحر المتوسط. يمر النهر بالقاهرة عاصمة مصر.","يصب النيل في البحر المتوسط. يصب النيل في المحيط الهندي. طول النهر ألف متر."]];
+const fill=i=>{[$("s").value,$("a").value]=EX[i]};fill(0);
+document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>fill(+b.dataset.x));
+const bar=p=>$("bar").firstChild.style.width=p+"%";
+let loaded;
+const progress_callback=e=>{if(e.status==="progress"&&e.file.endsWith(".onnx")){bar(e.progress);$("msg").textContent=`Downloading the model: ${Math.round(e.progress)}%`}};
+const load=()=>loaded??=Promise.all([AutoTokenizer.from_pretrained(ID),AutoModelForSequenceClassification.from_pretrained(ID,{dtype:"q8",progress_callback})]).catch(e=>{loaded=null;throw e});
+const split=t=>t.split(/(?<=[.!?؟])\s+|\n+/).map(x=>x.trim()).filter(x=>x.length>5);
+const words=t=>new Set(t.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]);
+async function nli(tok,model,premise,claim){
+  const {logits}=await model(tok(premise,{text_pair:claim,truncation:true}));
+  const e=Array.from(logits.data,Math.exp),sum=e.reduce((a,b)=>a+b),p={};
+  e.forEach((v,i)=>p[model.config.id2label[i].toLowerCase()]=v/sum);return p;
+}
+let last;
+function show(card){
+  last=card;const ids=card.ev,stage=$("stage").getBoundingClientRect();$("wire").textContent="";
+  const k=getComputedStyle(card).getPropertyValue("--k");
+  [...$("doc").children].forEach((s,i)=>{s.classList.toggle("hit",ids.includes(i));s.style.setProperty("--k",k)});
+  if(!ids.length)return;
+  const a=$("doc").children[ids[0]].getClientRects()[0],b=card.getBoundingClientRect();
+  const x1=$("doc").getBoundingClientRect().right-stage.left,y1=a.top+a.height/2-stage.top,x2=b.left-stage.left,y2=b.top+b.height/2-stage.top,m=(x1+x2)/2;
+  const p=document.createElementNS("http://www.w3.org/2000/svg","path");
+  p.setAttribute("d",`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`);p.setAttribute("pathLength","1");p.style.color=k;$("wire").append(p);
+}
+addEventListener("resize",()=>last?.isConnected&&show(last));
+$("go").onclick=async()=>{
+  const src=split($("s").value),claims=split($("a").value.replace(/\s*\[[\d,\s]+\]/g,""));
+  if(!src.length||!claims.length){$("msg").textContent="Add both a source and an answer.";return}
+  $("go").disabled=true;$("msg").textContent="Loading the model…";$("out").textContent=$("sum").textContent=$("wire").textContent="";
+  $("doc").replaceChildren(...src.map(t=>{const s=document.createElement("span");s.textContent=t+" ";return s}));
+  $("stage").style.display="grid";bar(3);
+  try{
+    const [tok,model]=await load();
+    const win=[...src.map((t,i)=>({t,ids:[i]})),...src.slice(1).map((t,i)=>({t:src[i]+" "+t,ids:[i,i+1]}))];
+    $("doc").classList.add("scan");bar(0);let good=0;
+    for(const [n,c] of claims.entries()){
+      $("msg").textContent=`Checking sentence ${n+1} of ${claims.length}…`;
+      const cw=words(c),score=w=>[...words(w.t)].filter(x=>cw.has(x)).length;
+      const top=[...win].sort((a,b)=>score(b)-score(a)).slice(0,6);
+      let best={entailment:-1},ev,near;
+      for(const w of top){const p=await nli(tok,model,w.t,c);near??={p,w};if(p.entailment>best.entailment){best=p;ev=w}}
+      let v="NOT PROVEN",ids=[],score2=null;
+      if(best.entailment>=.5){v="SUPPORTED";ids=ev.ids;score2=best.entailment;good++}
+      else if(near.p.contradiction>=.7){v="CONTRADICTED";ids=near.w.ids;score2=near.p.contradiction}
+      const d=document.createElement("div"),b=document.createElement("b"),t=document.createElement("div");
+      d.className="c "+v.split(" ")[0];d.tabIndex=0;d.dir="auto";d.ev=ids;
+      b.textContent=score2===null?"NOT PROVEN":`${v} ${Math.round(score2*100)}%`;t.textContent=c;
+      d.append(b,t);d.onclick=d.onfocus=()=>show(d);$("out").append(d);
+      bar((n+1)/claims.length*100);
+      await new Promise(r=>setTimeout(r,700));show(d);await new Promise(r=>setTimeout(r,900));
+    }
+    $("msg").textContent="Done.";const first=[...$("out").children].find(c=>c.ev.length);if(first)show(first);$("sum").textContent=`${good} of ${claims.length} sentences are backed by the source.`;
+  }catch(e){$("msg").textContent="Could not run the model. Check your connection and try a recent desktop browser. "+e.message}
+  $("doc").classList.remove("scan");$("go").disabled=false;
+};
+</script><canvas id="fx" aria-hidden="true"></canvas><div id="ring" role="img"><span></span></div>
+<script>
+(()=>{
+const $=i=>document.getElementById(i),cv=$("fx"),g=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+$("sum").before($("ring"));
+let W,H,dots=[],sparks=[],mx=-999,my=-999;
+const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;dots=Array.from({length:Math.min(90,W/14|0)},()=>({x:Math.random()*W,y:Math.random()*H,u:Math.random()-.5,v:Math.random()-.5}))};
+size();addEventListener("resize",size);
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;const c=e.target.closest?.("textarea,#doc,.c");if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}});
+function frame(){
+  g.clearRect(0,0,W,H);const speed=$("go").disabled?4:.5;
+  dots.forEach((d,i)=>{d.x=(d.x+d.u*speed+W)%W;d.y=(d.y+d.v*speed+H)%H;g.fillStyle="#aca6d8";g.fillRect(d.x,d.y,2,2);
+    for(const e of [...dots.slice(i+1),{x:mx,y:my}]){const l=Math.hypot(d.x-e.x,d.y-e.y);if(l<120){g.strokeStyle=`rgba(140,160,255,${(1-l/120)*.35})`;g.beginPath();g.moveTo(d.x,d.y);g.lineTo(e.x,e.y);g.stroke()}}});
+  sparks=sparks.filter(k=>k.life-->0);
+  for(const k of sparks){k.x+=k.u;k.y+=k.v;k.v+=.08;g.globalAlpha=k.life/80;g.fillStyle=k.c;g.fillRect(k.x,k.y,4,4)}g.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+if(!calm)frame();
+new MutationObserver(ms=>{const path=ms.flatMap(x=>[...x.addedNodes]).find(n=>n.nodeName==="path");if(!path||calm)return;
+  const dot=document.createElementNS("http://www.w3.org/2000/svg","circle");dot.setAttribute("r","5");dot.style.fill=path.style.color;dot.style.filter="drop-shadow(0 0 8px "+path.style.color+")";
+  const m=document.createElementNS("http://www.w3.org/2000/svg","animateMotion");m.setAttribute("dur","1.4s");m.setAttribute("repeatCount","indefinite");m.setAttribute("path",path.getAttribute("d"));m.setAttribute("begin","indefinite");
+  dot.append(m);$("wire").append(dot);m.beginElement();
+}).observe($("wire"),{childList:true,subtree:false,attributes:false});
+new MutationObserver(()=>{const r=$("ring"),m=$("sum").textContent.match(/(\d+) of (\d+)/);if(!m){r.style.display="none";return}
+  const goal=Math.round(m[1]/m[2]*100),t0=performance.now();r.style.display="grid";r.setAttribute("aria-label",goal+"% supported");
+  const step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1200)),n=Math.round(goal*k);r.style.setProperty("--p",n);r.firstChild.textContent=n+"%";if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+  r.scrollIntoView({behavior:calm?"auto":"smooth",block:"center"});
+  setTimeout(()=>{const b=r.getBoundingClientRect();for(let i=0;i<120;i++){const a=Math.random()*7,v=2+Math.random()*6;sparks.push({x:b.x+b.width/2,y:b.y+b.height/2,u:Math.cos(a)*v,v:Math.sin(a)*v,life:80,c:["#3ee6a8","#ffd84d","#ff6b81","#8cbcff"][i%4]})}},1200);
+}).observe($("sum"),{childList:true});
+})();
+</script>
+</body></html>
